@@ -68,10 +68,10 @@ resource "aws_s3_object" "canary_secret" {
   key          = "keys/aws_root_backup_credentials.json"
   content_type = "application/json"
   content = jsonencode({
-    warning         = "CANARY_TRIPWIRE_ASSET_MONITORED"
-    aws_access_key  = "AKIAIOSFODNN7CANARY0"
-    aws_secret_key  = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYCANARYKEY"
-    note            = "Fictitious honey-credential for unauthorized access detection"
+    warning        = "CANARY_TRIPWIRE_ASSET_MONITORED"
+    aws_access_key = "AKIAIOSFODNN7CANARY0"
+    aws_secret_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYCANARYKEY"
+    note           = "Fictitious honey-credential for unauthorized access detection"
   })
 }
 
@@ -95,8 +95,8 @@ resource "aws_cloudwatch_event_rule" "canary_access_rule" {
     source      = ["aws.s3"]
     detail-type = ["AWS API Call via CloudTrail"]
     detail = {
-      eventSource = ["s3.amazonaws.com"]
-      eventName   = ["GetObject"]
+      eventSource       = ["s3.amazonaws.com"]
+      eventName         = ["GetObject"]
       requestParameters = {
         bucketName = [aws_s3_bucket.tripwire_bucket.id]
         key        = [aws_s3_object.canary_secret.key]
@@ -118,8 +118,8 @@ resource "aws_sns_topic_policy" "allow_eventbridge" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "AllowEventBridgePublish"
-        Effect = "Allow"
+        Sid       = "AllowEventBridgePublish"
+        Effect    = "Allow"
         Principal = {
           Service = "events.amazonaws.com"
         }
